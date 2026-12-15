@@ -524,13 +524,14 @@ async function validateImage(file) {
   } finally { URL.revokeObjectURL(url); }
 }
 const changedKeys = new Set();
-// Published project artwork: upload a PNG, JPG, JPEG or WebP with the
-// matching base name beside index.html in the GitHub repository.
+// Published profile and project images: upload a PNG, JPG, JPEG or WebP
+// named profile, pubmat, poster or infographic beside index.html.
 // Existing local previews take priority; other visitors see published artwork.
-const publishedProjects = ['pubmat', 'poster', 'infographic'];
-function loadPublishedProject(key) {
-  const card = $(`[data-project="${key}"]`);
-  const target = $('.project-image', card);
+// If no published profile exists, keep the embedded illustration.
+const publishedImages = ['profile', 'pubmat', 'poster', 'infographic'];
+function loadPublishedImage(key) {
+  const card = key === 'profile' ? null : $(`[data-project="${key}"]`);
+  const target = key === 'profile' ? $('#profile-image') : $('.project-image', card);
   const extensions = ['png', 'jpg', 'jpeg', 'webp'];
   function attempt(index) {
     if (index >= extensions.length || changedKeys.has(key) || urls.has(key)) return;
@@ -539,14 +540,18 @@ function loadPublishedProject(key) {
       if (changedKeys.has(key) || urls.has(key)) return;
       target.src = probe.src;
       target.hidden = false;
-      $('.project-placeholder', card).hidden = true;
+      if (card) {
+        $('.project-placeholder', card).hidden = true;
+      } else {
+        target.alt = 'Profile photo of Precious Diane Fallorina';
+      }
     };
     probe.onerror = () => attempt(index + 1);
     probe.src = `./${key}.${extensions[index]}`;
   }
   attempt(0);
 }
-publishedProjects.forEach(loadPublishedProject);
+publishedImages.forEach(loadPublishedImage);
 $$('.image-input').forEach(input => {
   const key = input.dataset.imageKey;
   loadImage(key).then(blob => { if (blob && !changedKeys.has(key)) showImage(key, blob); }).catch(() => {});
