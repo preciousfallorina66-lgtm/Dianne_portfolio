@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Precious Diane Fallorina — computer science student, graphic designer and web development enthusiast.">
+  <meta name="theme-color" content="#fff2f8">
+  <title>Precious Diane Fallorina | Portfolio</title>
+  <style>
+/* 01 — Theme and base styles */
+:root {
+  --background: #fcf0f7;
+  --work-bg: #fcebf5;
+  --ink: #510d2a;
+  --muted: #795063;
+  --accent: #be155b;
+  --accent-light: #e42a79;
+  --border: #f0dce6;
+  --white: #fff;
+  --container: 1280px;
+  --header-height: 88px;
+  --radius: 28px;
+  --font: 'Segoe UI', Arial, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-height); }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: var(--background); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body:has(dialog[open]) { overflow: hidden; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button, .upload-button { cursor: pointer; }
+button { color: inherit; }
+button, a, label { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #e02a78; outline-offset: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon { width: 1em; height: 1em; flex: 0 0 auto; vertical-align: -.12em; }
+.container { width: min(var(--container), calc(100% - 64px)); margin-inline: auto; }
+.section { scroll-margin-top: 0; }
+h1,h2,h3,p { margin: 0; }
+h1,h2,h3 { line-height: 1.13; letter-spacing: -.035em; }
+h2 { font-size: clamp(34px, 3.1vw, 46px); font-weight: 750; }
+.eyebrow { color: #a91e58; text-transform: uppercase; font-weight: 700; font-size: 14px; letter-spacing: .065em; margin-bottom: 14px; }
+.gradient-text { color: var(--accent); background: linear-gradient(100deg,#9c1647,#e92b7b); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+/* 02 — Sticky navigation */
+.site-header { position: sticky; top: 0; z-index: 20; background: rgba(252,240,247,.96); border-bottom: 1px solid rgba(105,25,56,.06); backdrop-filter: blur(15px); }
+.nav-wrap { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 750; letter-spacing: -.045em; white-space: nowrap; }
+.brand-mark { display: grid; place-items: center; width: 44px; height: 44px; background: linear-gradient(145deg,#84183f,#d5236c); color: #fff; border-radius: 14px; font-size: 23px; letter-spacing: 0; }
+.navigation { display: flex; align-items: center; gap: 8px; }
+.nav-link { padding: 10px 18px; border-radius: 12px; color: #9c486a; font-size: 16px; font-weight: 500; transition: background .2s,color .2s; }
+.nav-link.active,.nav-link:hover { background: #f9e5ef; color: #85153f; }
+.menu-toggle { display: none; border: 0; background: #f9e5ef; border-radius: 10px; padding: 11px; }
+.menu-toggle span { display: block; height: 2px; width: 23px; border-radius: 2px; background: var(--ink); margin: 4px 0; }
+/* 03 — Hero and profile */
+.hero { background: radial-gradient(ellipse at 100% 0%,#facce3 0,transparent 43%),radial-gradient(ellipse at 0% 48%,#ffdce5 0,transparent 46%),linear-gradient(180deg,#fcebf4,#fcf1f7 85%); padding: 92px 0 125px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0,1.42fr) minmax(0,1fr); gap: 64px; align-items: center; min-height: 510px; }
+.hero-tag { display: inline-flex; align-items: center; gap: 9px; padding: 5px 15px; border: 1px solid #f3dce9; border-radius: 40px; background: rgba(255,233,244,.55); letter-spacing: .025em; margin-bottom: 26px; }
+.status-dot { width: 9px; height: 9px; border-radius: 50%; background: #df2775; box-shadow: 0 0 10px #f4a1c6; }
+.hero h1 { font-size: clamp(43px,4.4vw,72px); line-height: .99; font-weight: 780; letter-spacing: -.045em; }
+.hero-description { max-width: 720px; color: var(--muted); font-size: clamp(18px,1.5vw,22px); margin: 28px 0 38px; }
+.hero-actions { display: flex; gap: 18px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 30px; font-size: 18px; line-height: 1.35; font-weight: 650; border: 1px solid transparent; border-radius: 18px; transition: transform .18s,background .18s,box-shadow .18s; text-align: center; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: #c2155c; color: white; box-shadow: 0 8px 18px #a6174b24; }
+.btn-primary:hover { background: #a90e4c; }
+.btn-white { background: #fff; color: #87163f; border-color: #f1dce6; }
+.btn-white:hover,.btn-soft:hover { background: #f8dfed; }
+.profile-shell { position: relative; isolation: isolate; margin: 0 0 0 4px; }
+.profile-shell::before { content: ''; position: absolute; inset: -13px -10px; background: linear-gradient(140deg,#f8a0c4,#f9a6b7 55%,#e58eab); border-radius: 30px; transform: rotate(3deg); z-index: -1; }
+.profile-card { position: relative; background: linear-gradient(132deg,#590d2b 0%,#9c174f 100%); border-radius: 28px; padding: 32px; box-shadow: 0 28px 42px #58203932; min-width: 0; color: #fff; }
+.profile-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid #ffffff13; }
+.window-dots { display: flex; gap: 8px; }
+.window-dots span { width: 14px; height: 14px; border-radius: 50%; background: #fba9cb; }
+.window-dots span:nth-child(2) { background: #f87d9b; }.window-dots span:nth-child(3) { background: #b7708c; }
+.upload-button { display: inline-flex; gap: 6px; align-items: center; border-radius: 100px; font-weight: 600; font-size: 14px; line-height: 1.2; transition: background .2s,transform .2s; white-space: nowrap; }
+.upload-button:hover { transform: translateY(-1px); }
+.upload-button:has(+input:focus-visible) { outline: 3px solid #e02a78; outline-offset: 4px; }
+.profile-upload { background: #ffd3e7; color: #5e1234; padding: 6px 13px; }
+.profile-upload:hover { background: #fff0f7; }
+.avatar-frame { width: min(100%,262px); aspect-ratio: 1; margin: 23px auto; border: 3px solid #eaa1c5; border-radius: 27px; overflow: hidden; background: #841840; }
+.avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
+.profile-caption { display: flex; align-items: center; gap: 15px; background: #ffffff14; border: 1px solid #ffffff12; border-radius: 20px; padding: 16px; }
+.profile-icon,.contact-icon { flex-shrink: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #ffd5e7; color: #651033; font-size: 23px; }
+.profile-caption p { text-transform: uppercase; font-size: 13px; font-weight: 650; color: #f7c6de; letter-spacing: .02em; }
+.profile-caption strong { display: block; font-size: 17px; letter-spacing: -.025em; }
+/* 04 — Work / project cards */
+.work-section { background: var(--work-bg); padding: 86px 0 100px; }
+.section-intro { color: var(--muted); font-size: 21px; margin-top: 15px; max-width: 930px; }
+.section-intro strong { color: #8a1743; }
+.project-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 36px; margin-top: 58px; }
+.project-card { overflow: hidden; border: 1px solid #eed6e3; border-radius: var(--radius); background: white; box-shadow: 0 3px 6px #62183f05; transition: transform .2s,box-shadow .2s; }
+.project-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px #62183f0f; }
+.project-media { position: relative; aspect-ratio: 4/3; background: #facbe5; overflow: hidden; }
+.project-placeholder,.project-image { width: 100%; height: 100%; }
+.project-placeholder { display: grid; place-items: center; text-align: center; padding: 45px 20px; font-weight: 650; font-size: 18px; letter-spacing: -.025em; }
+.project-image { object-fit: contain; }
+.project-upload { position: absolute; right: 14px; top: 14px; background: #702342; color: white; padding: 9px 14px; box-shadow: 0 4px 10px #6c193c23; }
+.project-upload:hover { background: #52112e; }
+.zoom-button { position: absolute; bottom: 14px; left: 14px; display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 650; padding: 6px 12px; border: 0; border-radius: 40px; background: #fff5fa; }
+.zoom-button .icon { color: #b92160; }.zoom-button:hover { background: white; }
+.project-body { padding: 30px 32px 34px; }
+.category { display: inline-block; border-radius: 40px; background: #fbe5f0; color: #9b1c4c; font-size: 13px; font-weight: 700; text-transform: uppercase; padding: 5px 14px; }
+.category-peach { background: #fce4e7; }.category-rose { background: #fbd7e9; color: #661232; }
+.project-body h3 { font-size: 26px; margin: 17px 0 13px; }
+.project-body p { color: var(--muted); font-size: 17px; }
+/* 05 — About and skills */
+.about-section { padding: 96px 0; }
+.about-grid { display: grid; grid-template-columns: minmax(0,1.44fr) minmax(0,1fr); gap: 55px; align-items: start; }
+.about-card,.skills-card { border-radius: var(--radius); padding: 48px; }
+.about-card { background: #fff; border: 1px solid #f0e1e9; box-shadow: 0 3px 5px #5c123708; }
+.about-card h2 { margin-bottom: 26px; }
+.about-card > p:not(.eyebrow) { font-size: 21px; color: var(--muted); margin-bottom: 22px; }
+.about-card > p strong { color: var(--ink); }
+.stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; border-top: 1px solid #f1e8ed; margin-top: 36px; padding-top: 28px; }
+.stats strong { display: block; color: #891940; font-size: 30px; line-height: 1.1; letter-spacing: -.04em; }
+.stats span { color: #ae6a85; font-size: 16px; }
+.skills-card { background: linear-gradient(130deg,#5a0b2c,#9e1750); color: white; box-shadow: 0 16px 26px #5b18352a; }
+.skills-card .eyebrow { color: #f6c8df; }
+.skills-card h2 { font-size: clamp(27px,2.4vw,37px); margin-bottom: 14px; }
+.skills-card > p:not(.eyebrow) { font-size: 19px; color: #f6ccdf; }
+.skills-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.skill { display: inline-flex; align-items: center; gap: 10px; background: #ffffff17; border: 1px solid #ffffff17; border-radius: 18px; padding: 12px 17px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.skill .icon { color: #ffb8dc; }
+/* 06 — Contact and footer */
+.contact-section { padding: 88px 0 90px; background: #fcecf6; }
+.contact-panel { max-width: 980px; margin: 0 auto; background: linear-gradient(145deg,#fce8f2 0%,#fff0f1 48%,#fad6e8 100%); border: 1px solid #f1dae5; border-radius: var(--radius); padding: 54px 72px; text-align: center; box-shadow: 0 3px 6px #62183f07; }
+.contact-tag { display: inline-block; padding: 3px 16px; background: #fff; border: 1px solid #f2dee8; border-radius: 40px; letter-spacing: .02em; margin-bottom: 17px; }
+.contact-intro { color: var(--muted); font-size: 21px; margin: 15px auto 38px; }
+.contact-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; text-align: left; }
+.contact-card { background: white; border: 1px solid #f3e5ec; border-radius: 20px; padding: 22px; box-shadow: 0 3px 5px #62183f05; min-width: 0; }
+.contact-info { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; }
+.contact-icon { background: #fce5f0; color: #a32058; font-size: 20px; }.facebook-icon { background: #fbd5e8; color: #651033; }
+.contact-text { min-width: 0; }.contact-text p { font-size: 13px; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: #b47a92; }
+.contact-text strong { display: block; font-size: 18px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contact-actions { display: flex; gap: 8px; }
+.contact-actions .btn { padding: 9px 12px; font-size: 14px; border-radius: 12px; box-shadow: none; white-space: nowrap; }
+.contact-actions .btn-primary { flex: 1; }.btn-soft { background: #fbe8f2; color: #841a43; border-color: #f6dce9; }
+.facebook-link { flex: 1; background: #fcf1f7; }
+.site-footer { background: #500c29; color: #f9cee2; padding: 36px 0; }
+.footer-wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 16px; }
+.back-top { padding: 10px 18px; background: #ffffff13; color: white; font-weight: 600; border-radius: 12px; white-space: nowrap; }
+.back-top:hover { background: #ffffff25; }
+/* 07 — Image preview and notification */
+.image-dialog { width: min(850px,calc(100% - 32px)); max-height: 90vh; padding: 0; border: 1px solid var(--border); border-radius: 22px; background: #fff5fa; color: var(--ink); overflow: auto; box-shadow: 0 25px 90px #28071e55; }
+.image-dialog::backdrop { background: #290919bf; backdrop-filter: blur(5px); }
+.dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 15px 22px; border-bottom: 1px solid var(--border); }
+.dialog-header h3 { font-size: 22px; }.close-dialog { width: 38px; height: 38px; border: 0; border-radius: 50%; background: #f5dce9; font-size: 26px; line-height: 1; }
+.dialog-content { display: grid; place-items: center; padding: 20px; }.dialog-content img { max-height: 70vh; width: auto; max-width: 100%; object-fit: contain; border-radius: 10px; }
+#dialog-placeholder { display: grid; place-items: center; text-align: center; min-height: 250px; width: 100%; background: #facbe5; border-radius: 12px; padding: 30px; color: var(--ink); }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%,20px); z-index: 30; max-width: calc(100% - 32px); width: max-content; background: #64143a; color: white; padding: 12px 20px; border-radius: 12px; opacity: 0; pointer-events: none; transition: opacity .2s,transform .2s; box-shadow: 0 8px 28px #500c2930; }
+.toast.visible { opacity: 1; transform: translate(-50%,0); }
+/* 08 — Responsive layouts */
+@media (max-width: 1100px) {
+  .hero-grid { gap: 40px; }.profile-card { padding: 25px; }.about-grid { gap: 28px; }.about-card,.skills-card { padding: 32px; }.project-grid { gap: 22px; }.project-body { padding: 24px; }.contact-panel { padding: 46px; }
+}
+@media (max-width: 850px) {
+  :root { --header-height: 72px; }.container { width: calc(100% - 40px); }.brand { font-size: 19px; }.brand-mark { width: 40px; height: 40px; }.nav-link { padding: 8px 11px; }
+  .hero { padding: 70px 0 90px; }.hero-grid { grid-template-columns: 1fr; gap: 60px; min-height: 0; }.hero-text { max-width: 680px; }.hero h1 { font-size: clamp(45px,8vw,68px); }.profile-shell { width: min(100%,490px); margin-inline: auto; }.project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.about-grid { grid-template-columns: 1fr; }.skills-card { max-width: 100%; }.contact-panel { padding: 38px 26px; }.contact-grid { grid-template-columns: 1fr; max-width: 440px; margin-inline: auto; }.desktop-break { display: none; }.work-section,.about-section,.contact-section { padding: 65px 0; }
+}
+@media (max-width: 600px) {
+  :root { --header-height: 68px; }.container { width: calc(100% - 36px); }.brand { font-size: 16px; gap: 9px; }.brand-mark { width: 36px; height: 36px; font-size: 20px; border-radius: 11px; }.menu-toggle { display: block; }.navigation { display: none; position: absolute; inset: 100% 0 auto; padding: 12px 18px 18px; background: #fcf0f7; border-bottom: 1px solid var(--border); box-shadow: 0 10px 20px #500c2910; }.navigation.open { display: flex; flex-direction: column; align-items: stretch; }.nav-link { padding: 10px 14px; }.hero { padding: 55px 0 75px; }.hero-grid { gap: 48px; }.hero-tag { font-size: 11px; padding: 5px 10px; }.hero h1 { font-size: clamp(39px,10vw,56px); }.hero-description { margin: 22px 0 28px; }.hero-actions { gap: 10px; }.hero-actions .btn { font-size: 15px; padding: 13px 16px; border-radius: 14px; }.profile-shell { width: calc(100% - 14px); }.profile-card { padding: 20px; }.profile-shell::before { inset: -8px -5px; }.profile-upload { font-size: 12px; }.profile-caption { padding: 12px; gap: 10px; }.profile-caption p { font-size: 11px; }.profile-caption strong { font-size: 15px; }.profile-icon { width: 41px; height: 41px; }.avatar-frame { width: min(100%,230px); }.project-grid { grid-template-columns: 1fr; margin-top: 34px; }.project-body { padding: 24px; }.section-intro,.about-card > p:not(.eyebrow),.contact-intro { font-size: 18px; }.about-card,.skills-card { padding: 26px; }.stats { gap: 10px; }.stats strong { font-size: clamp(19px,5vw,27px); }.stats span { font-size: 12px; }.skill { font-size: 14px; padding: 10px 13px; }.contact-panel { padding: 30px 14px; }.contact-card { padding: 16px; }.contact-icon { width: 40px; height: 40px; }.contact-info { gap: 10px; }.contact-text strong { font-size: 15px; }.contact-actions .btn { font-size: 12px; padding: 9px; }.site-footer { padding: 24px 0; }.footer-wrap { flex-direction: column; align-items: flex-start; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; } }
+
+/* 09 — Portfolio motion: no animation library required. */
+@keyframes reveal-up {
+  from { opacity: 0; translate: 0 24px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes reveal-side {
+  from { opacity: 0; translate: var(--reveal-x, 20px) 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes profile-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 #df277540; }
+  60% { box-shadow: 0 0 0 7px #df277500; }
+}
+@keyframes gradient-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes preview-in {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes image-in { from { opacity: .35; } to { opacity: 1; } }
+@keyframes header-in { from { opacity: 0; translate: 0 -12px; } to { opacity: 1; translate: 0 0; } }
+
+/* Elements remain readable if JavaScript is unavailable. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header { animation: header-in .55s ease-out both; }
+  .hero-text > * { animation: reveal-up .8s cubic-bezier(.2,.75,.25,1) both; }
+  .hero-text > :nth-child(2) { animation-delay: .12s; }
+  .hero-text > :nth-child(3) { animation-delay: .24s; }
+  .hero-text > :nth-child(4) { animation-delay: .36s; }
+  .profile-shell { animation: reveal-side .85s .16s cubic-bezier(.2,.75,.25,1) both; }
+  .profile-card { animation: profile-float 4s ease-in-out 1.05s 1; }
+  .profile-shell::before { transition: transform .45s ease; }
+  .profile-shell:hover::before { transform: rotate(1deg); }
+  .status-dot { animation: dot-pulse 1.5s ease-out 3; }
+  .hero h1 .gradient-text { background-size: 220% 100%; animation: gradient-flow 4s ease-in-out 1; }
+  .motion-ready .reveal-pending:not(:focus-within) { opacity: 0; }
+  .motion-ready .reveal-visible { animation: reveal-up .7s var(--reveal-delay, 0ms) cubic-bezier(.2,.75,.25,1) both; }
+  .motion-ready .reveal-visible:focus-within { animation: none; opacity: 1; }
+  .project-card { transition: transform .35s ease, box-shadow .35s ease; }
+  .project-card:hover, .project-card:focus-within { transform: translateY(-7px); box-shadow: 0 20px 36px #62183f18; }
+  .project-image, .project-placeholder, .avatar-frame img { transition: scale .45s cubic-bezier(.2,.75,.25,1); }
+  .project-media:hover .project-image, .project-media:hover .project-placeholder, .avatar-frame:hover img { scale: 1.045; }
+  .btn, .skill, .contact-card, .brand-mark, .back-top, .zoom-button, .close-dialog { transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 22px #a6174b26; }
+  .btn:active, .upload-button:active, .zoom-button:active { transform: scale(.97); }
+  .hero-actions .btn-primary span { transition: transform .25s ease; }
+  .hero-actions .btn-primary:hover span { transform: translateY(3px); }
+  .skill:hover { transform: translateY(-3px); background: #ffffff29; }
+  .contact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px #62183f12; }
+  .brand:hover .brand-mark { transform: rotate(-7deg) scale(1.06); }
+  .back-top:hover, .zoom-button:hover { transform: translateY(-2px); }
+  .close-dialog:hover { transform: rotate(10deg); }
+  .image-dialog[open] { animation: preview-in .3s ease-out both; }
+  .image-dialog[open]::backdrop { animation: backdrop-in .25s ease-out; }
+  .image-refreshed { animation: image-in .45s ease-out; }
+  .nav-link { position: relative; }
+  .nav-link::after { content: ''; position: absolute; bottom: 5px; left: 20%; right: 20%; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transition: transform .25s ease; }
+  .nav-link.active::after { transform: scaleX(1); }
+  @media (max-width: 600px) {
+    .navigation.open { animation: reveal-up .25s ease-out both; }
+    .nav-link::after { left: 14px; right: auto; width: 22px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal-pending, .reveal-visible { opacity: 1 !important; translate: none !important; }
+  .btn:hover, .project-card:hover, .skill:hover { transform: none; }
+}
+
+</style>
+  
+</head>
+<body>
+  <!-- Reusable SVG icons; no icon library or CDN needed. -->
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 6h4l2-3h4l2 3h4a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" fill="currentColor"/><circle cx="12" cy="13" r="4" fill="#ffd5e7"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0 0 20h2a2.5 2.5 0 0 0 1.8-4.2 1.3 1.3 0 0 1 1-2.2h2.1c2 0 3.1-1.5 3.1-3.6A10 10 0 0 0 12 2Z" fill="currentColor"/><g fill="#ffd5e7"><circle cx="7" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="18" cy="10" r="1.6"/></g></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="9" r="2" fill="currentColor"/><path d="m4 18 6-6 3 3 3-4 5 7" fill="currentColor"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path fill="currentColor" d="M4 2h16l-1.5 17L12 22l-6.5-3L4 2Z"/><path fill="none" stroke="#812047" stroke-width="2" d="M8 7h8l-.5 3H9l.4 5 2.6 1 2.6-1 .3-2"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path fill="currentColor" d="m15 2 7 7-3 3-7-7Zm-4 4 7 7-4 7-11 2 2-11Z"/><path stroke="#812047" stroke-width="2" d="m4 20 6-6"/><circle cx="11" cy="13" r="2" fill="#812047"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h9l5 5v15H5z"/><path fill="none" stroke="#812047" stroke-width="1.8" d="M14 2v6h5M8 13h8M8 16h8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" fill="currentColor"/><path d="m3 6 9 7 9-7" fill="none" stroke="#ffe5f1" stroke-width="1.7"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M14 22v-9h3l.5-4H14V7c0-1 .5-2 2-2h2V2.2C17 2 16 2 15 2c-3 0-5 2-5 5v2H7v4h3v9z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="3" width="12" height="15" rx="2"/><path d="M5 7H4v14h11v-1"/></g></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 3h8v8m0-8-11 11M10 5H4v15h15v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home"><span class="brand-mark">P</span><span>Precious Diane Fallorina</span></a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <a href="#home" class="nav-link active" aria-current="location">Home</a>
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow hero-tag"><span class="status-dot"></span> Creative Design &amp; Web Development</p>
+          <h1>Precious Diane<br><span class="gradient-text">Fallorina</span></h1>
+          <p class="hero-description">Welcome to my portfolio! I am a Computer Science student who enjoys creating pubmats, posters, and infographics, while building modern websites with HTML and CSS.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#work">Explore My Projects <span aria-hidden="true">↓</span></a><a class="btn btn-white" href="#contact">Get in Touch</a></div>
+        </div>
+        <div class="profile-shell">
+          <div class="profile-card">
+            <div class="profile-toolbar">
+              <div class="window-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <label class="upload-button profile-upload" for="profile-input"><svg class="icon"><use href="#i-camera"/></svg> Change Photo</label>
+              <input class="visually-hidden image-input" type="file" id="profile-input" accept="image/png,image/jpeg,image/webp,image/gif" data-image-key="profile" aria-label="Change profile photo">
+            </div>
+            <div class="avatar-frame"><img id="profile-image" src="data:image/webp;base64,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" alt="Illustration of a student using a laptop"></div>
+            <div class="profile-caption"><span class="profile-icon"><svg class="icon"><use href="#i-palette"/></svg></span><div><p>Precious Diane Fallorina</p><strong>CS Student &amp; Graphic Designer</strong></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="work-section section">
+      <div class="container">
+        <p class="eyebrow">Selected Works</p>
+        <h2>My Projects</h2>
+        <p class="section-intro">Explore my actual creative works and editing projects. Click any artwork to view it in full size, or use <strong>Replace Image</strong> to preview a different image in your browser.</p>
+        <div class="project-grid">
+          <article class="project-card" data-project="pubmat">
+            <div class="project-media">
+              <div class="project-placeholder">Pubmat Design (4828.png)</div><img class="project-image" alt="Pubmat Design" hidden>
+              <label class="upload-button project-upload" for="pubmat-input"><svg class="icon"><use href="#i-image"/></svg> Replace Image</label><input class="visually-hidden image-input" type="file" id="pubmat-input" accept="image/png,image/jpeg,image/webp,image/gif" data-image-key="pubmat" aria-label="Replace pubmat image">
+              <button type="button" class="zoom-button"><svg class="icon"><use href="#i-zoom"/></svg> Click to Zoom</button>
+            </div>
+            <div class="project-body"><span class="category">Graphic Design</span><h3>Pubmat Design</h3><p>A cheerful "GOOD LUCK" publication visual featuring textured paper and a creative, encouraging layout.</p></div>
+          </article>
+          <article class="project-card" data-project="poster">
+            <div class="project-media">
+              <div class="project-placeholder">National Women's Month Poster</div><img class="project-image" alt="National Women's Month poster" hidden>
+              <label class="upload-button project-upload" for="poster-input"><svg class="icon"><use href="#i-image"/></svg> Replace Image</label><input class="visually-hidden image-input" type="file" id="poster-input" accept="image/png,image/jpeg,image/webp,image/gif" data-image-key="poster" aria-label="Replace poster image">
+              <button type="button" class="zoom-button"><svg class="icon"><use href="#i-zoom"/></svg> Click to Zoom</button>
+            </div>
+            <div class="project-body"><span class="category category-peach">Creative Design</span><h3>Poster Design</h3><p>A National Women's Month poster celebrating women's achievements, empowerment, and creativity.</p></div>
+          </article>
+          <article class="project-card" data-project="infographic">
+            <div class="project-media">
+              <div class="project-placeholder">Infographic Design (4830.png)</div><img class="project-image" alt="Macromolecules in Daily Life infographic" hidden>
+              <label class="upload-button project-upload" for="infographic-input"><svg class="icon"><use href="#i-image"/></svg> Replace Image</label><input class="visually-hidden image-input" type="file" id="infographic-input" accept="image/png,image/jpeg,image/webp,image/gif" data-image-key="infographic" aria-label="Replace infographic image">
+              <button type="button" class="zoom-button"><svg class="icon"><use href="#i-zoom"/></svg> Click to Zoom</button>
+            </div>
+            <div class="project-body"><span class="category category-rose">Information Design</span><h3>Infographic Design</h3><p>An educational infographic titled "MACROMOLECULES IN DAILY LIFE" presenting scientific concepts in an accessible visual format.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about-section section">
+      <div class="container about-grid">
+        <article class="about-card">
+          <p class="eyebrow">Get to Know Me</p><h2>About Me</h2>
+          <p>Hi! My name is <strong>Precious Diane Fallorina.</strong> I am a Computer Science student who enjoys being creative and learning new things.</p>
+          <p>I love editing and crafting pubmats, posters, and infographics, and I am expanding my skills in front-end web development using HTML and CSS. This portfolio is a space to share my interests, skills, and creative works.</p>
+          <div class="stats"><div><strong>CS</strong><span>Degree Track</span></div><div><strong>3+</strong><span>Featured Designs</span></div><div><strong class="gradient-text">HTML/CSS</strong><span>Web Focus</span></div></div>
+        </article>
+        <article class="skills-card">
+          <p class="eyebrow">Capabilities</p><h2>My Skills &amp; Interests</h2>
+          <p>Tools, languages, and creative disciplines I use for academic and visual projects:</p>
+          <div class="skills-list">
+            <span class="skill"><svg class="icon"><use href="#i-code"/></svg>HTML</span>
+            <span class="skill"><svg class="icon"><use href="#i-code"/></svg>CSS</span>
+            <span class="skill"><svg class="icon"><use href="#i-pen"/></svg>Graphic Design</span>
+            <span class="skill"><svg class="icon"><use href="#i-file"/></svg>Microsoft Word</span>
+            <span class="skill"><svg class="icon"><use href="#i-file"/></svg>Microsoft Excel</span>
+            <span class="skill"><svg class="icon"><use href="#i-file"/></svg>PowerPoint</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section section">
+      <div class="container">
+        <div class="contact-panel">
+          <p class="eyebrow contact-tag">Let's Connect</p><h2>Get in Touch</h2>
+          <p class="contact-intro">Thank you for visiting my personal portfolio! Feel free to reach out<br class="desktop-break"> for collaborations, creative projects, or feedback.</p>
+          <div class="contact-grid">
+            <article class="contact-card">
+              <div class="contact-info"><span class="contact-icon"><svg class="icon"><use href="#i-mail"/></svg></span><div class="contact-text"><p>Email Address</p><strong id="email-display"></strong></div></div>
+              <div class="contact-actions"><a class="btn btn-primary" id="send-email" href="#contact">Send Email</a><button type="button" class="btn btn-soft" id="copy-email"><svg class="icon"><use href="#i-copy"/></svg> Copy Email</button></div>
+            </article>
+            <article class="contact-card">
+              <div class="contact-info"><span class="contact-icon facebook-icon"><svg class="icon"><use href="#i-facebook"/></svg></span><div class="contact-text"><p>Facebook</p><strong>Precious Diane Fallorina</strong></div></div>
+              <div class="contact-actions"><a class="btn btn-soft facebook-link" id="facebook-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">Connect on Facebook <svg class="icon"><use href="#i-external"/></svg></a></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-wrap"><p>© 2026 Precious Diane Fallorina. All rights reserved.</p><a href="#home" class="back-top">Back to top ↑</a></div></footer>
+
+  <!-- Native dialog supports Escape and keyboard focus management. -->
+  <dialog id="image-dialog" class="image-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><h3 id="dialog-title">Project Preview</h3><button type="button" class="close-dialog" aria-label="Close image preview">×</button></div>
+    <div class="dialog-content"><img id="dialog-image" alt="" hidden><div id="dialog-placeholder" hidden></div></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+
+// 01 — Edit contact information here before publishing.
+const CONTACT = {
+  // The screenshot truncated the email; .com is inferred. Verify this address.
+  email: 'preciousfallorina66@gmail.com',
+  // Replace the search URL with the owner's actual Facebook profile URL.
+  facebook: 'https://www.facebook.com/search/people/?q=Precious%20Diane%20Fallorina'
+};
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+$('#email-display').textContent = CONTACT.email;
+$('#email-display').title = CONTACT.email;
+$('#send-email').href = `mailto:${CONTACT.email}`;
+$('#facebook-link').href = CONTACT.facebook;
+
+// 02 — Small notification messages.
+let toastTimeout;
+function notify(message) {
+  const toast = $('#toast');
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('visible'), 3000);
+}
+
+// 03 — Mobile navigation and active section highlighting.
+const menu = $('.menu-toggle');
+const nav = $('.navigation');
+const links = $$('.nav-link');
+const sections = $$('.section');
+function closeMenu() {
+  nav.classList.remove('open');
+  menu.setAttribute('aria-expanded', 'false');
+  menu.setAttribute('aria-label', 'Open navigation');
+}
+menu.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+});
+links.forEach(link => link.addEventListener('click', closeMenu));
+$('.brand').addEventListener('click', closeMenu);
+document.addEventListener('click', event => {
+  if (!nav.contains(event.target) && !menu.contains(event.target)) closeMenu();
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+function setActive(id) {
+  links.forEach(link => {
+    const active = link.hash === `#${id}`;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+function updateNavigation() {
+  const marker = $('.site-header').offsetHeight + Math.min(180, window.innerHeight * .25);
+  let current = sections[0].id;
+  sections.forEach(section => { if (section.getBoundingClientRect().top <= marker) current = section.id; });
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) current = 'contact';
+  setActive(current);
+}
+let scrollPending = false;
+window.addEventListener('scroll', () => {
+  if (!scrollPending) {
+    scrollPending = true;
+    requestAnimationFrame(() => { updateNavigation(); scrollPending = false; });
+  }
+}, { passive: true });
+window.addEventListener('resize', () => { if (innerWidth > 600) closeMenu(); updateNavigation(); });
+updateNavigation();
+
+// 04 — Browser-local image storage. IndexedDB stores original image blobs.
+// Images are never uploaded to a server. If storage is unavailable, previews
+// still work for the current page session.
+let dbPromise;
+function openImageDatabase() {
+  if (!dbPromise) dbPromise = new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+    const request = indexedDB.open('precious-portfolio-images', 1);
+    request.onupgradeneeded = () => request.result.createObjectStore('images');
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+    request.onblocked = () => reject(new Error('Image database blocked'));
+  });
+  return dbPromise;
+}
+async function storeImage(key, blob) {
+  const db = await openImageDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction('images', 'readwrite');
+    transaction.objectStore('images').put(blob, key);
+    transaction.oncomplete = resolve;
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+async function loadImage(key) {
+  const db = await openImageDatabase();
+  return new Promise((resolve, reject) => {
+    const request = db.transaction('images', 'readonly').objectStore('images').get(key);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+const urls = new Map();
+function showImage(key, file) {
+  const previous = urls.get(key);
+  const url = URL.createObjectURL(file);
+  urls.set(key, url);
+  if (key === 'profile') {
+    const img = $('#profile-image');
+    img.src = url;
+    img.alt = 'Profile photo of Precious Diane Fallorina';
+  } else {
+    const card = $(`[data-project="${key}"]`);
+    const image = $('.project-image', card);
+    image.src = url;
+    image.hidden = false;
+    $('.project-placeholder', card).hidden = true;
+  }
+  if (previous) URL.revokeObjectURL(previous);
+}
+async function validateImage(file) {
+  if (!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)) throw new Error('Choose a PNG, JPG, WebP, or GIF image.');
+  if (file.size > 15 * 1024 * 1024) throw new Error('Please choose an image smaller than 15 MB.');
+  const url = URL.createObjectURL(file);
+  try {
+    await new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = resolve;
+      img.onerror = () => reject(new Error('This image cannot be opened. Choose another file.'));
+      img.src = url;
+    });
+  } finally { URL.revokeObjectURL(url); }
+}
+const changedKeys = new Set();
+// Published project artwork: upload a PNG, JPG, JPEG or WebP with the
+// matching base name beside index.html in the GitHub repository.
+// Existing local previews take priority; other visitors see published artwork.
+const publishedProjects = ['pubmat', 'poster', 'infographic'];
+function loadPublishedProject(key) {
+  const card = $(`[data-project="${key}"]`);
+  const target = $('.project-image', card);
+  const extensions = ['png', 'jpg', 'jpeg', 'webp'];
+  function attempt(index) {
+    if (index >= extensions.length || changedKeys.has(key) || urls.has(key)) return;
+    const probe = new Image();
+    probe.onload = () => {
+      if (changedKeys.has(key) || urls.has(key)) return;
+      target.src = probe.src;
+      target.hidden = false;
+      $('.project-placeholder', card).hidden = true;
+    };
+    probe.onerror = () => attempt(index + 1);
+    probe.src = `./${key}.${extensions[index]}`;
+  }
+  attempt(0);
+}
+publishedProjects.forEach(loadPublishedProject);
+$$('.image-input').forEach(input => {
+  const key = input.dataset.imageKey;
+  loadImage(key).then(blob => { if (blob && !changedKeys.has(key)) showImage(key, blob); }).catch(() => {});
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (!file) return;
+    input.value = '';
+    try { await validateImage(file); } catch (error) { notify(error.message); return; }
+    changedKeys.add(key);
+    showImage(key, file);
+    try { await storeImage(key, file); notify('Image updated and saved in this browser.'); }
+    catch { notify('Image updated for this session. Browser storage is unavailable.'); }
+  });
+});
+
+// 05 — Project image lightbox.
+const dialog = $('#image-dialog');
+const dialogImage = $('#dialog-image');
+const dialogPlaceholder = $('#dialog-placeholder');
+$$('.project-card').forEach(card => {
+  const preview = () => {
+    const image = $('.project-image', card);
+    $('#dialog-title').textContent = $('h3', card).textContent;
+    if (!image.hidden) {
+      dialogImage.src = image.src;
+      dialogImage.alt = image.alt;
+      dialogImage.hidden = false;
+      dialogPlaceholder.hidden = true;
+    } else {
+      dialogImage.hidden = true;
+      dialogImage.removeAttribute('src');
+      dialogPlaceholder.textContent = `${$('.project-placeholder', card).textContent} — choose Replace Image to add your artwork.`;
+      dialogPlaceholder.hidden = false;
+    }
+    if (!dialog.open) dialog.showModal();
+  };
+  $('.zoom-button', card).addEventListener('click', preview);
+  $('.project-media', card).addEventListener('click', event => {
+    if (event.target.closest('button, label, input')) return;
+    preview();
+  });
+});
+$('.close-dialog').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+dialog.addEventListener('close', () => { dialogImage.removeAttribute('src'); dialogImage.hidden = true; });
+
+// 06 — Copy email (including a fallback for locally opened HTML files).
+$('#copy-email').addEventListener('click', async () => {
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('Clipboard API unavailable');
+    await navigator.clipboard.writeText(CONTACT.email);
+    notify('Email address copied!');
+  } catch {
+    const field = document.createElement('textarea');
+    field.value = CONTACT.email;
+    field.setAttribute('readonly', '');
+    field.style.cssText = 'position:fixed;left:-9999px;top:0;';
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { /* manual fallback */ }
+    field.remove();
+    $('#copy-email').focus();
+    if (copied) notify('Email address copied!');
+    else window.prompt('Copy this email address:', CONTACT.email);
+  }
+});
+
+// 07 — Scroll-triggered entrance animations, with staggered cards.
+// Content is never hidden unless IntersectionObserver is available.
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+let revealObserver;
+function initReveals() {
+  if (revealObserver) revealObserver.disconnect();
+  document.documentElement.classList.remove('motion-ready');
+  $$('.reveal-pending').forEach(el => el.classList.remove('reveal-pending'));
+  if (motionPreference.matches || !('IntersectionObserver' in window)) return;
+  const groups = [
+    '#work > .container > .eyebrow, #work h2, #work .section-intro',
+    '.project-card', '.about-card, .skills-card', '.skill',
+    '.contact-panel > .eyebrow, .contact-panel > h2, .contact-intro',
+    '.contact-card'
+  ];
+  revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.remove('reveal-pending');
+      entry.target.classList.add('reveal-visible');
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.08 });
+  groups.forEach(selector => {
+    $$(selector).forEach((element, index) => {
+      if (element.classList.contains('reveal-visible')) return;
+      element.style.setProperty('--reveal-delay', `${Math.min(index * 85, 255)}ms`);
+      element.classList.add('reveal-pending');
+      revealObserver.observe(element);
+    });
+  });
+  document.documentElement.classList.add('motion-ready');
+}
+initReveals();
+motionPreference.addEventListener?.('change', initReveals);
+
+// Keyboard navigation must never land on invisible content.
+document.addEventListener('focusin', event => {
+  let element = event.target.closest('.reveal-pending');
+  while (element) {
+    element.classList.remove('reveal-pending');
+    element.classList.add('reveal-visible');
+    revealObserver?.unobserve(element);
+    element = element.parentElement?.closest('.reveal-pending');
+  }
+});
+
+// Fade in newly selected or restored artwork, including the profile photo.
+$$('.project-image, #profile-image').forEach(image => {
+  image.addEventListener('load', () => {
+    image.classList.remove('image-refreshed');
+    void image.offsetWidth;
+    image.classList.add('image-refreshed');
+  });
+});
+
+</script>
+</body>
+</html>
